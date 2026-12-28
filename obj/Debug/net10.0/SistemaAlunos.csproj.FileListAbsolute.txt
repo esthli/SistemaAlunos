@@ -12,3 +12,4 @@ C:\Users\tonyv\source\repos\C# curso\SistemaAlunos\obj\Debug\net10.0\refint\Sist
 C:\Users\tonyv\source\repos\C# curso\SistemaAlunos\obj\Debug\net10.0\SistemaAlunos.pdb
 C:\Users\tonyv\source\repos\C# curso\SistemaAlunos\obj\Debug\net10.0\SistemaAlunos.genruntimeconfig.cache
 C:\Users\tonyv\source\repos\C# curso\SistemaAlunos\obj\Debug\net10.0\ref\SistemaAlunos.dll
+C:\Users\tonyv\source\repos\C# curso\SistemaAlunos\obj\Debug\net10.0\SistemaAlunos.sourcelink.json

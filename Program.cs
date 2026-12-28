@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using SistemaAlunos.Model;
+using SistemaAlunos.AlunoService;
 
 class Program
 {
@@ -7,6 +9,8 @@ class Program
     static List<Aluno> alunos = new List<Aluno>();
     static void Main(){
         
+        AlunoService service = new AlunoService();
+
         int opcao;
 
         do
@@ -43,10 +47,9 @@ class Program
 
                 Console.Write("Curso: ");
                 string curso = Console.ReadLine();
-
-                Aluno novoAluno = new Aluno(nome, idade, curso);
-
-                alunos.Add(novoAluno);
+                
+                Aluno aluno = new Aluno(nome, idade, curso);
+                service.AdicionarAluno(aluno);
 
                 Console.WriteLine("\nAluno cadastrado com sucesso!\n");
 
@@ -57,43 +60,17 @@ class Program
 
                          Console.WriteLine(e + "Listar Aluno" + e );
 
-                        if (alunos.Count == 0)
-                        {
-                            Console.WriteLine("\nNão há nenhum aluno cadastrado\n");
-                        }
-
-                        else
-                        {
-
-                            for(int i=0; i<alunos.Count; i++)
-                            {
-                                Console.WriteLine("Aluno " + (i+1));
-                                alunos[i].Apresentar();
-
-                                Console.WriteLine("----------------------------");
-                            }
+                            service.ListarAlunos();
                         
-                        }
                          break;
                     }
             case 3:
                     {
                         Console.WriteLine(e + "Atualizar Aluno" + e);
-                        if(alunos.Count == 0)
-                        {
-                            Console.WriteLine("Não há nenhum aluno cadastrado");
-                        }
-                        else
-                        {
-                             Console.WriteLine(e + "Lista atual de alunos"+ e);
+                        
+                        service.ListarAlunos();
 
-                        for(int i = 0; i<alunos.Count; i++)
-                        {
-                           Console.WriteLine("\n"+(i+1) +" - "+ alunos[i].Nome + "\n");
-                        }
-
-                        Console.WriteLine("-----------------------------");
-
+                        
                         Console.WriteLine("Digite o numero do Aluno que deseja atualizar: ");
                         int num = int.Parse(Console.ReadLine());
 
@@ -140,13 +117,43 @@ class Program
                         {
                             Console.WriteLine("Número inválido");
                         }
-                        }
+                        
                        
                         break;
                     }
             case 4:
                     {
-                        Console.WriteLine("Excluir Aluno");
+                        Console.WriteLine(e + "Excluir Aluno" + e);
+                        if(alunos.Count == 0)
+                        {
+                            Console.WriteLine("Não há nenhum aluno cadastrado!");
+
+                        }
+                        else
+                        {
+                             Console.WriteLine(e + "Lista atual de alunos"+ e);
+
+                        for(int i = 0; i<alunos.Count; i++)
+                        {
+                           Console.WriteLine("\n"+(i+1) +" - "+ alunos[i].Nome + "\n");
+                        }
+
+                        Console.WriteLine("-----------------------------");
+                        }
+
+                        Console.WriteLine("Digite o numero do aluno que deseja excluir: ");
+                        int num = int.Parse(Console.ReadLine());
+
+                        if(num<1 || num>alunos.Count){
+                            Console.WriteLine("Aluno não encontrado");
+                        }
+
+                        else
+                        {
+                            
+                            alunos.RemoveAt(num-1);
+                        }
+
                         break;
                     }
             case 0:
